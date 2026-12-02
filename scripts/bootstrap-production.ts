@@ -1,7 +1,7 @@
 // Runs only in Vercel Production builds, after migrations. Seeds the demo Board
 // when the production database is empty (its first deploy), and otherwise does
 // nothing. It never wipes data, so production is only ever touched from
-// production (ADR-0006).
+// production.
 import { createDatabase } from "@/lib/db/client";
 import { seedDatabase } from "@/lib/db/seed";
 

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export type DropEdge = "top" | "bottom";
 
 /**
- * The Jira-style drop line (ADR-0003): a thin accent line with a leading dot,
+ * The Jira-style drop line: a thin accent line with a leading dot,
  * centred in the gap on one edge of the card, or the column's list, it sits in.
  * The parent must be positioned. Cards never shift to make room.
  */

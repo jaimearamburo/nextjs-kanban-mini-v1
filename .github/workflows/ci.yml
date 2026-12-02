@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # A throwaway Postgres for this run only. CI never connects to the dev or
-    # production databases and needs no database secret (ADR-0006).
+    # production databases and needs no database secret.
     services:
       postgres:
         image: postgres:17

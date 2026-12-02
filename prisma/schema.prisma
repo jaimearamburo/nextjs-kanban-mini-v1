@@ -1,12 +1,10 @@
-// Domain vocabulary: see GLOSSARY.md. Decisions: docs/adr/.
-
 generator client {
   provider = "prisma-client"
   output   = "../lib/generated/prisma"
 }
 
 // Connection strings come from prisma.config.ts (migrations) and the
-// @prisma/adapter-pg driver adapter (runtime). See ADR-0006.
+// @prisma/adapter-pg driver adapter (runtime).
 datasource db {
   provider = "postgresql"
 }
@@ -19,7 +17,7 @@ enum Status {
   DONE
 }
 
-/// In display order. Every change stores the final value (ADR-0004).
+/// In display order. Every change stores the final value.
 enum Priority {
   NONE
   LOW
@@ -33,15 +31,15 @@ model Task {
   title       String      @db.VarChar(120)
   description String      @default("") @db.VarChar(2000)
   status      Status      @default(TODO)
-  /// Fractional-index key (ADR-0001), ordered within a Status. The column uses
-  /// COLLATE "C" (set in the migration SQL, ADR-0006). Ties are broken by id.
+  /// Fractional-index key, ordered within a Status. The column uses
+  /// COLLATE "C" (set in the migration SQL). Ties are broken by id.
   rank        String
   priority    Priority    @default(NONE)
   assigneeId  String?     @db.Uuid
   assignee    TeamMember? @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
   labels      Label[]
   comments    Comment[]
-  /// Archived Tasks are kept but never shown on the Board (ADR-0002).
+  /// Archived Tasks are kept but never shown on the Board.
   archivedAt  DateTime?
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
@@ -88,7 +86,7 @@ model Comment {
   authorGuest        Guest?      @relation(fields: [authorGuestId], references: [id], onDelete: Restrict)
   authorTeamMemberId String?     @db.Uuid
   authorTeamMember   TeamMember? @relation(fields: [authorTeamMemberId], references: [id], onDelete: Restrict)
-  /// Archived Comments disappear from the Task but are kept (ADR-0002).
+  /// Archived Comments disappear from the Task but are kept.
   archivedAt         DateTime?
   createdAt          DateTime    @default(now())
 

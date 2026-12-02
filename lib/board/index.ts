@@ -11,7 +11,7 @@ const board = createBoard(db);
 
 /**
  * The Board narrowed by its search params (Label Filter and text search).
- * Malformed params are ignored. Uncached: ADR-0008.
+ * Malformed params are ignored. Uncached.
  *
  * `connection()` keeps the query out of prerendering, the runtime prefetch
  * included: opening a database connection draws a random SCRAM nonce

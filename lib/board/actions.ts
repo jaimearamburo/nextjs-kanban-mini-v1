@@ -30,13 +30,13 @@ async function writeTask(
   const result = await write(guest);
   if (result.ok) {
     updateTag(cacheTags.task(taskId));
-    // Refills the Task's cache entry now, so the old one can't be served (ADR-0008).
+    // Refills the Task's cache entry now, so the old one can't be served.
     await getTask(taskId);
   }
   return result;
 }
 
-/** Sets a Task's Priority to the final value the Guest sees (ADR-0004). */
+/** Sets a Task's Priority to the final value the Guest sees. */
 export async function setTaskPriority(taskId: string, priority: Priority) {
   return writeTask(taskId, (guest) => setPriority(guest, { taskId, priority }));
 }
@@ -53,7 +53,7 @@ export async function setTaskAssignee(taskId: string, assigneeId: string) {
   );
 }
 
-/** Sets a Task's Labels to the final set the Guest sees (ADR-0004). */
+/** Sets a Task's Labels to the final set the Guest sees. */
 export async function setTaskLabels(taskId: string, labelIds: string[]) {
   return writeTask(taskId, (guest) => setLabels(guest, { taskId, labelIds }));
 }
@@ -69,7 +69,7 @@ export async function moveTaskBetween(taskId: string, move: Omit<MoveTaskInput, 
 
 /**
  * The Server Action for writes to uncached reads (Comments, and the Board
- * itself: ADR-0008): Guest, demo controls, the write, then a router refresh
+ * itself): Guest, demo controls, the write, then a router refresh
  * rather than a tag update.
  */
 async function writeAndRefresh<R extends ActionResult>(
@@ -112,7 +112,7 @@ export async function addTaskComment(taskId: string, body: string) {
   return writeAndRefresh((guest) => addComment(guest, { taskId, body }));
 }
 
-/** Archives a Comment, whoever wrote it (ADR-0002). */
+/** Archives a Comment, whoever wrote it. */
 export async function archiveTaskComment(commentId: string) {
   return writeAndRefresh((guest) => archiveComment(guest, { commentId }));
 }

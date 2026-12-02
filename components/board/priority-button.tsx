@@ -14,8 +14,8 @@ import { PriorityIcon } from "./priority-icon";
 /**
  * A Task's Priority, an icon on its card or, with `showName`, an icon and
  * its name in Task detail: a click cycles None → Low → Medium → High → Urgent → None
- * instantly. `changeAction` gets the final value shown, never "cycle"
- * (ADR-0004); if it fails, the shown value rolls back and a toast explains.
+ * instantly. `changeAction` gets the final value shown, never "cycle";
+ * if it fails, the shown value rolls back and a toast explains.
  */
 export function PriorityButton({
   priority,

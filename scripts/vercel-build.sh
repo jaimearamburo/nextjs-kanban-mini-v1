@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vercel build. Only Production builds migrate, so merging to `main` migrates
-# production and previews never run migrations (ADR-0006).
+# production and previews never run migrations.
 set -euo pipefail
 
 # Always generate the Prisma client. It's gitignored, and `postinstall` doesn't

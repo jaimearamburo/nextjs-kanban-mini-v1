@@ -1,6 +1,6 @@
 /**
- * Refuses to touch the production database from anywhere but production
- * (ADR-0006). Hosts are compared without Neon-style "-pooler" suffixes, so the
+ * Refuses to touch the production database from anywhere but production.
+ * Hosts are compared without Neon-style "-pooler" suffixes, so the
  * pooled and direct hosts of the same database both match.
  */
 export function assertNotProductionDatabase(

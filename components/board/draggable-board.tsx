@@ -134,7 +134,7 @@ function cardsIn(column: HTMLElement, activeId: string) {
 }
 
 /**
- * The Board's columns with drag and drop (ADR-0003). A drop shows a
+ * The Board's columns with drag and drop. A drop shows a
  * Jira-style line where the card will land, and applies optimistically: the
  * card moves at once and rolls back with a toast if the server refuses.
  */

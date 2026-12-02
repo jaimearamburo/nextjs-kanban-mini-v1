@@ -6,7 +6,7 @@ export type Database = PrismaClient;
 
 /**
  * A Prisma client on the generic Postgres driver adapter, so any Postgres
- * provider works without code changes (ADR-0006).
+ * provider works without code changes.
  */
 export function createDatabase(connectionString: string): {
   db: Database;

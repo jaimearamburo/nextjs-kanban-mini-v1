@@ -8,7 +8,7 @@ config({ path: ".env.local", quiet: true });
  * The database a script works on: the `dev` database by default, or the
  * disposable `test` database with `--test`. Uses the direct (non-pooled)
  * connection when there is one. Refuses the production host, and needs an
- * explicit `--yes` because it replaces the database's contents (ADR-0006).
+ * explicit `--yes` because it replaces the database's contents.
  */
 export function connectToTargetDatabase(argv: string[] = process.argv) {
   if (!argv.includes("--yes")) {

@@ -188,8 +188,8 @@ export function createBoard(
       });
     },
     /**
-     * Sets a Task's Priority to the final value given, never "cycle"
-     * (ADR-0004), so concurrent identical clicks are idempotent. Like every
+     * Sets a Task's Priority to the final value given, never "cycle",
+     * so concurrent identical clicks are idempotent. Like every
      * write, it takes the acting Guest: Guests perform all actions.
      */
     async setPriority(guest: Guest, input: unknown): Promise<WriteResult> {
@@ -235,7 +235,7 @@ export function createBoard(
       if (count !== 1) return taskGone;
       return { ok: true };
     },
-    /** Replaces a Task's Labels with the final set given (ADR-0004). */
+    /** Replaces a Task's Labels with the final set given. */
     async setLabels(guest: Guest, input: unknown): Promise<WriteResult> {
       const parsed = setLabelsInput.safeParse(input);
       if (!parsed.success) return invalidInput;
@@ -256,7 +256,7 @@ export function createBoard(
     /**
      * Moves a Task to a Status, between the two cards it was dropped
      * between. Only the moved Task is written: it gets a fractional Rank
-     * between its neighbours' (ADR-0001).
+     * between its neighbours'.
      */
     async moveTask(guest: Guest, input: unknown): Promise<WriteResult> {
       const parsed = moveTaskInput.safeParse(input);
@@ -362,7 +362,7 @@ export function createBoard(
       return { ok: true };
     },
     /**
-     * Archives a Comment, keeping its row (ADR-0002). Any Guest can archive
+     * Archives a Comment, keeping its row. Any Guest can archive
      * any Comment, and a Comment already archived is left as it is.
      */
     async archiveComment(guest: Guest, input: unknown): Promise<WriteResult> {

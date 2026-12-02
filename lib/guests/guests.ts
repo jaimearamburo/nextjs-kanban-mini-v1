@@ -54,7 +54,7 @@ export function createGuests(
      * "New identity": a name different from the current one, so the visitor
      * sees a change. A Guest with no Comments yet is renamed in place, so
      * mashing the button adds no rows. A Guest with Comments is kept for them
-     * (ADR-0002) and a new Guest is made.
+     * and a new Guest is made.
      */
     async rerollGuest(cookieValue: string | undefined): Promise<Guest> {
       const current = await findGuest(cookieValue);

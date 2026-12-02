@@ -29,7 +29,7 @@ export const PRIORITIES = [
 
 /**
  * The Priority a click on the card's icon moves to. The client sends the
- * result as the final value, never "cycle" (ADR-0004).
+ * result as the final value, never "cycle".
  */
 export function nextPriority(priority: Priority): Priority {
   return PRIORITIES[(PRIORITIES.indexOf(priority) + 1) % PRIORITIES.length];

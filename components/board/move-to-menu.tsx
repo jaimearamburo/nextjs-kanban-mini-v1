@@ -6,7 +6,7 @@ import { STATUSES, STATUS_NAMES, type Status } from "@/lib/board/domain";
 
 /**
  * A card's "Move to…" menu, for changing its Status on touch screens without
- * a long-press drag across the columns (ADR-0003). It lists the other
+ * a long-press drag across the columns. It lists the other
  * Statuses; mouse users drag instead, so it's hidden for them.
  */
 export function MoveToMenu({

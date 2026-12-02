@@ -112,7 +112,7 @@ describe("archiveComment", () => {
 
     expect(result).toEqual({ ok: true });
     expect(await board.listComments(task.id)).toEqual([]);
-    // ADR-0002 is about the row itself, which no Board read can show.
+    // The archived row is kept, which no Board read can show.
     const row = await testDb.comment.findUniqueOrThrow({ where: { id: comment.id } });
     expect(row.archivedAt).toBeInstanceOf(Date);
   });

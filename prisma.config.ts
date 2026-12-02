@@ -13,7 +13,7 @@ export default defineConfig({
     seed: "tsx scripts/seed.ts --yes",
   },
   datasource: {
-    // Migrations use the direct (non-pooled) connection. See ADR-0006.
+    // Migrations use the direct (non-pooled) connection.
     url: process.env.DIRECT_URL,
   },
 });
